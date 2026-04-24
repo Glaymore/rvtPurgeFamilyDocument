@@ -4,9 +4,15 @@ namespace rvtPurgeFamilyDocument.Models
 {
     public class FamilyElement
     {
+        #region Fields/Properties
+
         public ElementId Id { get; private set; }
         public string Name { get; private set; }
-        public ElementTypeEnum ElementType { get; set; }
+        public ElementTypeEnum ElementType { get; private set; }
+
+        #endregion
+
+        #region Constructors
 
         public FamilyElement(Element element, ElementTypeEnum elementType)
         {
@@ -22,5 +28,7 @@ namespace rvtPurgeFamilyDocument.Models
             Name = name;
             ElementType = elementType;
         }
+
+        #endregion
     }
 }

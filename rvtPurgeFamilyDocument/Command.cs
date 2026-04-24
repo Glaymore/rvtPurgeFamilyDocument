@@ -1,8 +1,9 @@
 ﻿using Autodesk.Revit.Attributes;
 using Autodesk.Revit.DB;
 using Autodesk.Revit.UI;
-using rvtPurgeFamilyDocument.Models;
-using rvtPurgeFamilyDocument.Views;
+using rvtPurgeFamilyDocument.Services;
+using rvtPurgeFamilyDocument.ViewModels;
+using rvtPurgeFamilyDocument.Views.Windows;
 using System;
 
 namespace rvtPurgeFamilyDocument
@@ -30,8 +31,15 @@ namespace rvtPurgeFamilyDocument
                     return Result.Cancelled;
                 }
 
-                RevitModel revitModel = new RevitModel(_doc, _commandName);
+                RevitService revitService = new RevitService(_doc, _commandName);
 
+                MainWindow mainWindow = new MainWindow(_commandName);
+                MainWindowViewModel mainWindowViewModel = new MainWindowViewModel(revitService, _commandName);
+                mainWindow.DataContext = mainWindowViewModel;
+                mainWindowViewModel.OnRequestShowDialog += (s, e) => mainWindow.ShowDialog();
+                mainWindowViewModel.OnRequestHide += (s, e) => mainWindow.Hide();
+                mainWindowViewModel.OnRequestClose += (s, e) => mainWindow.Close();
+                mainWindow.ShowDialog();
 
                 return Result.Succeeded;
             }

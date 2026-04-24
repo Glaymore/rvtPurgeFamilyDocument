@@ -1,7 +1,7 @@
 ﻿using System.Windows;
 using System.Windows.Input;
 
-namespace rvtPurgeFamilyDocument.Views
+namespace rvtPurgeFamilyDocument.Views.Windows
 {
     public partial class MessageWindow : Window
     {

@@ -1,17 +1,18 @@
 ﻿using Autodesk.Revit.DB;
+using rvtPurgeFamilyDocument.Models;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace rvtPurgeFamilyDocument.Models
+namespace rvtPurgeFamilyDocument.Services
 {
-    public class RevitModel
+    public class RevitService
     {
         private Document _doc = null;
 
         private readonly string _commandName;
 
 
-        public RevitModel(Document doc, string commandName)
+        public RevitService(Document doc, string commandName)
         {
             _doc = doc;
             _commandName = commandName;
@@ -55,7 +56,7 @@ namespace rvtPurgeFamilyDocument.Models
                             familyElements.Add(
                                 new FamilyElement(
                                     subCategory.Id,
-                                    $"{subCategory.Name} | " +
+                                    $"{objectStyle.Name} ({objectStyle.CategoryType}) : {subCategory.Name} | " +
                                     $"{subCategory.GetLineWeight(GraphicsStyleType.Projection).ToString() ?? "<null>"} | " +
                                     $"{subCategory.GetLineWeight(GraphicsStyleType.Cut).ToString() ?? "<null>"} | " +
                                     $"{subCategory.LineColor.ToString()} | " +
@@ -99,6 +100,35 @@ namespace rvtPurgeFamilyDocument.Models
             }
 
             return familyElements.OrderBy(e => e.ElementType).ThenBy(e => e.Name).ToList();
+        }
+
+
+        public void DeleteElements(List<FamilyElement> familyElements)
+        {
+            FamilySizeTableManager sizeTableManager = FamilySizeTableManager.GetFamilySizeTableManager(_doc, _doc.OwnerFamily.Id);
+
+            using (Transaction transaction = new Transaction(_doc, "Удаление компонентов"))
+            {
+                transaction.Start();
+
+                foreach (FamilyElement familyElement in familyElements)
+                {
+                    try
+                    {
+                        if (familyElement.ElementType == ElementTypeEnum.SizeTable)
+                        {
+                            sizeTableManager.RemoveSizeTable(familyElement.Name);
+                        }
+                        else
+                        {
+                            _doc.Delete(familyElement.Id);
+                        }
+                    }
+                    catch { }
+                }
+
+                transaction.Commit();
+            }
         }
     }
 }

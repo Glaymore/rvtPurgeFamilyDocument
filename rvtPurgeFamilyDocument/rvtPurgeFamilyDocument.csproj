@@ -83,12 +83,18 @@
     <Compile Include="Commands\RelayCommand.cs" />
     <Compile Include="Models\ElementTypeEnum.cs" />
     <Compile Include="Models\FamilyElement.cs" />
-    <Compile Include="Models\RevitModel.cs" />
+    <Compile Include="Services\RevitService.cs" />
     <Compile Include="Services\AsyncExternalEventHandler.cs" />
     <Compile Include="Services\ExternalEventManager.cs" />
     <Compile Include="ViewModels\Base\BaseViewModel.cs" />
-    <Compile Include="ViewModels\MainViewModel.cs" />
-    <Compile Include="Views\MessageWindow.xaml.cs">
+    <Compile Include="ViewModels\FamilyElementGroupViewModel.cs" />
+    <Compile Include="ViewModels\FamilyElementViewModel.cs" />
+    <Compile Include="ViewModels\MainWindowViewModel.cs" />
+    <Compile Include="Views\Behaviors\TreeViewSelectedItemsBehavior.cs" />
+    <Compile Include="Views\Windows\MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\Windows\MessageWindow.xaml.cs">
       <DependentUpon>MessageWindow.xaml</DependentUpon>
     </Compile>
   </ItemGroup>
@@ -121,7 +127,11 @@
     <Folder Include="Icons\" />
   </ItemGroup>
   <ItemGroup>
-    <Page Include="Views\MessageWindow.xaml">
+    <Page Include="Views\Windows\MainWindow.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\Windows\MessageWindow.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

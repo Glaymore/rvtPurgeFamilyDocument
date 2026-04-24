@@ -6,8 +6,8 @@
     <ResourceDictionary.MergedDictionaries>
         <materialDesign:CustomColorTheme
             BaseTheme="Light"
-            PrimaryColor="{StaticResource PrimaryColor}"
-            SecondaryColor="{StaticResource SecondaryColor}" />
+            PrimaryColor="#414250"
+            SecondaryColor="#D3D3D3" />
         <ResourceDictionary
             Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign2.Defaults.xaml" />
     </ResourceDictionary.MergedDictionaries>
@@ -42,7 +42,7 @@
             Value="True" />
         <Setter
             Property="Foreground"
-            Value="{StaticResource PrimaryColor}" />
+            Value="{DynamicResource PrimaryColor}" />
         <Setter
             Property="FontFamily"
             Value="Abel" />
@@ -83,7 +83,7 @@
             Value="2" />
         <Setter
             Property="BorderBrush"
-            Value="{StaticResource PrimaryColor}" />
+            Value="{DynamicResource PrimaryColor}" />
         <Setter
             Property="BorderThickness"
             Value="1" />
@@ -104,7 +104,7 @@
             Value="14" />
         <Setter
             Property="Foreground"
-            Value="{StaticResource PrimaryColor}" />
+            Value="{DynamicResource PrimaryColor}" />
         <Setter
             Property="VerticalAlignment"
             Value="Center" />
@@ -131,7 +131,7 @@
             Value="14" />
         <Setter
             Property="Foreground"
-            Value="{StaticResource PrimaryColor}" />
+            Value="{DynamicResource PrimaryColor}" />
         <Setter
             Property="VerticalAlignment"
             Value="Center" />
@@ -178,7 +178,7 @@
             Value="Wrap" />
         <Setter
             Property="Foreground"
-            Value="{StaticResource PrimaryColor}" />
+            Value="{DynamicResource PrimaryColor}" />
         <Setter
             Property="VerticalAlignment"
             Value="Center" />
@@ -211,7 +211,7 @@
             Value="14" />
         <Setter
             Property="Foreground"
-            Value="{StaticResource PrimaryColor}" />
+            Value="{DynamicResource PrimaryColor}" />
         <Setter
             Property="VerticalAlignment"
             Value="Center" />
@@ -247,10 +247,10 @@
             Value="#F3F3F3" />
         <Setter
             Property="Background"
-            Value="{StaticResource PrimaryColor}" />
+            Value="{DynamicResource PrimaryColor}" />
         <Setter
             Property="BorderBrush"
-            Value="{StaticResource PrimaryColor}" />
+            Value="{DynamicResource PrimaryColor}" />
         <Setter
             Property="BorderThickness"
             Value="1.5" />
@@ -280,13 +280,13 @@
             Value="Center" />
         <Setter
             Property="Foreground"
-            Value="{StaticResource PrimaryColor}" />
+            Value="{DynamicResource PrimaryColor}" />
         <Setter
             Property="Background"
             Value="#D3D3D3" />
         <Setter
             Property="BorderBrush"
-            Value="{StaticResource PrimaryColor}" />
+            Value="{DynamicResource PrimaryColor}" />
         <Setter
             Property="BorderThickness"
             Value="1.5" />
@@ -327,7 +327,7 @@
             Value="24" />
         <Setter
             Property="Foreground"
-            Value="{StaticResource PrimaryColor}" />
+            Value="{DynamicResource PrimaryColor}" />
         <Setter
             Property="VerticalAlignment"
             Value="Center" />
@@ -410,7 +410,7 @@
             Value="Center" />
         <Setter
             Property="Foreground"
-            Value="{StaticResource PrimaryColor}" />
+            Value="{DynamicResource PrimaryColor}" />
     </Style>
 
     <Style
