@@ -3,6 +3,7 @@
     public enum ElementTypeEnum
     {
         Material,
+        MaterialProperty,
         FillPattern,
         LinePattern,
         SubCategory,

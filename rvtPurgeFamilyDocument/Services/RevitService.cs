@@ -32,6 +32,20 @@ namespace rvtPurgeFamilyDocument.Services
 
             familyElements.AddRange(
                 new FilteredElementCollector(_doc)
+                .OfClass(typeof(AppearanceAssetElement))
+                .ToElements()
+                .Select(e => new FamilyElement(e, ElementTypeEnum.MaterialProperty))
+                );
+
+            familyElements.AddRange(
+                new FilteredElementCollector(_doc)
+                .OfClass(typeof(PropertySetElement))
+                .ToElements()
+                .Select(e => new FamilyElement(e, ElementTypeEnum.MaterialProperty))
+                );
+
+            familyElements.AddRange(
+                new FilteredElementCollector(_doc)
                 .OfClass(typeof(FillPatternElement))
                 .ToElements()
                 .Select(e => new FamilyElement(e, ElementTypeEnum.FillPattern))
@@ -88,15 +102,20 @@ namespace rvtPurgeFamilyDocument.Services
                     );
             }
 
-            foreach (string tableName in FamilySizeTableManager.GetFamilySizeTableManager(_doc, _doc.OwnerFamily.Id)?.GetAllSizeTableNames())
+            IList<string> tableNames = FamilySizeTableManager.GetFamilySizeTableManager(_doc, _doc.OwnerFamily.Id)?.GetAllSizeTableNames();
+
+            if (tableNames != null && tableNames.Any())
             {
-                familyElements.Add(
-                    new FamilyElement(
-                        ElementId.InvalidElementId,
-                        tableName,
-                        ElementTypeEnum.SizeTable
-                        )
-                    );
+                foreach (string tableName in tableNames)
+                {
+                    familyElements.Add(
+                        new FamilyElement(
+                            ElementId.InvalidElementId,
+                            tableName,
+                            ElementTypeEnum.SizeTable
+                            )
+                        );
+                }
             }
 
             return familyElements.OrderBy(e => e.ElementType).ThenBy(e => e.Name).ToList();

@@ -83,6 +83,7 @@
     <Compile Include="Commands\RelayCommand.cs" />
     <Compile Include="Models\ElementTypeEnum.cs" />
     <Compile Include="Models\FamilyElement.cs" />
+    <Compile Include="Services\BindingProxy.cs" />
     <Compile Include="Services\RevitService.cs" />
     <Compile Include="Services\AsyncExternalEventHandler.cs" />
     <Compile Include="Services\ExternalEventManager.cs" />

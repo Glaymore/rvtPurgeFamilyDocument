@@ -74,6 +74,7 @@
             MaxHeight="400"
             MaxWidth="500"
             Height="Auto"
+            HorizontalContentAlignment="Left"
             ScrollViewer.VerticalScrollBarVisibility="Auto"
             Margin="5">
             <TextBox.Resources>

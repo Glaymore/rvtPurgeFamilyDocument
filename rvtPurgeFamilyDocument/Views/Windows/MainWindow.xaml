@@ -5,14 +5,19 @@
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
     xmlns:behavior="clr-namespace:rvtPurgeFamilyDocument.Views.Behaviors"
+    xmlns:services="clr-namespace:rvtPurgeFamilyDocument.Services"
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
     xmlns:veiwModels="clr-namespace:rvtPurgeFamilyDocument.ViewModels"
     mc:Ignorable="d"
     d:DataContext="{d:DesignInstance Type=veiwModels:MainWindowViewModel}"
     SizeToContent="Manual"
+    Width="500"
+    Height="500"
     MinWidth="100"
     MinHeight="200"
+    MaxWidth="3000"
+    MaxHeight="1500"
     ResizeMode="CanResize"
     WindowStartupLocation="CenterScreen">
 
@@ -22,6 +27,11 @@
                 <ResourceDictionary
                     Source="../Styles/WindowStyles.xaml" />
             </ResourceDictionary.MergedDictionaries>
+
+            <services:BindingProxy
+                x:Key="Proxy"
+                Data="{Binding}" />
+            
         </ResourceDictionary>
     </Window.Resources>
 
@@ -92,6 +102,9 @@
                         <Setter
                             Property="materialDesign:TreeViewAssist.ExpanderSize"
                             Value="16" />
+                        <Setter
+                            Property="IsExpanded"
+                            Value="True" />
                     </Style>
 
                     <Style
@@ -108,7 +121,7 @@
                                 Style="{StaticResource CheckBoxStyle}"
                                 IsChecked="{Binding IsCheckedAllElements}" />
                             <TextBlock
-                                Style="{StaticResource TextBlockStyle}"
+                                Style="{StaticResource AccentTextBlockStyle}"
                                 Margin="10 0">
                                 <Run
                                     Text="{Binding Name, Mode=OneTime}" />
@@ -129,8 +142,12 @@
                             <CheckBox
                                 Style="{StaticResource CheckBoxStyle}"
                                 IsChecked="{Binding IsChecked, Mode=OneWay}"
-                                Command="{Binding Data.SetCheckedServerModelsCommand, Source={StaticResource Proxy}}"
-                                CommandParameter="{Binding }" />
+                                Command="{Binding DataContext.SetCheckedFamilyElementsCommand, 
+                                    RelativeSource={RelativeSource 
+                                        AncestorType={x:Type materialDesign:TreeListView}
+                                    }
+                                }"
+                                CommandParameter="{Binding}" />
 
                             <TextBlock
                                 Style="{StaticResource TextBlockStyle}"
@@ -138,7 +155,7 @@
                                 Margin="5 0" />
                         </StackPanel>
                     </DataTemplate>
-                </materialDesign:TreeListView.Resources>                
+                </materialDesign:TreeListView.Resources>
             </materialDesign:TreeListView>
         </Border>
 

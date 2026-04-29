@@ -42,10 +42,22 @@ namespace rvtPurgeFamilyDocument.ViewModels
 
             FamilyElements = new ObservableCollection<FamilyElementViewModel>(familyElements);
 
+            foreach (FamilyElementViewModel familyElement in FamilyElements)
+            {
+                familyElement.PropertyChanged += (sender, e) =>
+                {
+                    if (e.PropertyName == nameof(FamilyElementViewModel.IsChecked))
+                        OnPropertyChanged(nameof(this.IsCheckedAllElements));
+                };
+            }
+
             switch (elementType)
             {
                 case ElementTypeEnum.Material:
                     Name = "Материалы";
+                    break;
+                case ElementTypeEnum.MaterialProperty:
+                    Name = "Набор характеристик материала";
                     break;
                 case ElementTypeEnum.FillPattern:
                     Name = "Штриховки";
