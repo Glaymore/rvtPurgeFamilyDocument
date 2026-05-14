@@ -16,7 +16,7 @@ namespace rvtPurgeFamilyDocument
         private static UIApplication _uiapp;
         private static Document _doc;
 
-        private readonly string _commandName = "Установить изменение";
+        private readonly string _commandName = "Отчистить семейство";
 
         public Result Execute(ExternalCommandData commandData, ref string message, ElementSet elements)
         {

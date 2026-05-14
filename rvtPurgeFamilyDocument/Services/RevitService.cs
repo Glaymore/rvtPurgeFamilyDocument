@@ -67,13 +67,15 @@ namespace rvtPurgeFamilyDocument.Services
                     {
                         if (subCategory.Id.IntegerValue > 0)
                         {
+                            Color color = subCategory.LineColor;
+
                             familyElements.Add(
                                 new FamilyElement(
                                     subCategory.Id,
-                                    $"{objectStyle.Name} ({objectStyle.CategoryType}) : {subCategory.Name} | " +
+                                    $"({objectStyle.CategoryType}) {objectStyle.Name}: {subCategory.Name} | " +
                                     $"{subCategory.GetLineWeight(GraphicsStyleType.Projection).ToString() ?? "<null>"} | " +
                                     $"{subCategory.GetLineWeight(GraphicsStyleType.Cut).ToString() ?? "<null>"} | " +
-                                    $"{subCategory.LineColor.ToString()} | " +
+                                    $"R:{color.Red} G:{color.Green} B:{color.Blue} | " +
                                     $"{_doc.GetElement(subCategory.GetLinePatternId(GraphicsStyleType.Projection))?.Name.ToString() ?? "<built-in>"} | " +
                                     $"{subCategory.Material?.Name ?? "<null>"}",
                                     ElementTypeEnum.SubCategory
@@ -96,7 +98,7 @@ namespace rvtPurgeFamilyDocument.Services
                 familyElements.Add(
                     new FamilyElement(
                         family.Id,
-                        family.get_Parameter(BuiltInParameter.FAMILY_SHARED).AsInteger() == 1 ? "(ОБЩЕЕ) " : string.Empty + family.Name,
+                        (family.get_Parameter(BuiltInParameter.FAMILY_SHARED).AsInteger() == 1 ? "(ОБЩЕЕ) " : string.Empty) + family.Name,
                         ElementTypeEnum.Family
                         )
                     );

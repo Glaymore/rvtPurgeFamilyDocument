@@ -2,11 +2,11 @@
 {
     public enum ElementTypeEnum
     {
+        SubCategory,
+        LinePattern,
+        FillPattern,
         Material,
         MaterialProperty,
-        FillPattern,
-        LinePattern,
-        SubCategory,
         SharedParameter,
         Family,
         SizeTable

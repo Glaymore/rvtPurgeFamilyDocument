@@ -122,7 +122,7 @@
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>
     </None>
-    <None Include="rvtPluginTemplate.addin" />
+    <None Include="rvtPurgeFamilyDocument.addin" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Icons\" />

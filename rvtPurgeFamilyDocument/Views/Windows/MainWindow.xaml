@@ -102,9 +102,9 @@
                         <Setter
                             Property="materialDesign:TreeViewAssist.ExpanderSize"
                             Value="16" />
-                        <Setter
+                        <!--<Setter
                             Property="IsExpanded"
-                            Value="True" />
+                            Value="True" />-->
                     </Style>
 
                     <Style

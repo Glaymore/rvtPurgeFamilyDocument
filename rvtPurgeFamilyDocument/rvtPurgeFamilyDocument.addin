@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <RevitAddIns>
 	<AddIn Type="Application">
-		<AddInId>dc2e57e8-379a-4bc7-8a56-fd2582791514</AddInId>
+		<AddInId>1D0D4FE8-A465-46BF-9BF2-2250063AF944</AddInId>
 		<Name>rvtPurgeFamilyDocument</Name>
 		<Assembly>rvtPurgeFamilyDocument/rvtPurgeFamilyDocument.dll</Assembly>
 		<FullClassName>rvtPurgeFamilyDocument.rvtPurgeFamilyDocumentApp</FullClassName>
